@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveUp | Tu entrenamiento, organizado</title>
+
+    <link rel="stylesheet" href="proyecto.css">
+</head>
+
+<body>
+
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>▲</span>
+            <h2>MoveUp</h2>
+        </div>
+
+        <nav>
+            <a href="#inicio" class="active">Inicio</a>
+            <a href="#ejercicios">Ejercicios</a>
+            <a href="#rutinas">Rutinas</a>
+            <a href="#planificador">Planificador</a>
+            <a href="#progreso">Mi progreso</a>
+            <a href="#temporizador">Temporizador</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Tu esfuerzo construye resultados.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Contenido principal -->
+    <main class="main-content" id="inicio">
+
+        <header class="topbar">
+            <div>
+                <p>MOVEUP / INICIO</p>
+                <h1>¡Hola! Bienvenida a MoveUp.</h1>
+                <p>Organiza tu entrenamiento y sigue avanzando.</p>
+            </div>
+        </header>
+
+
+        <!-- Estadísticas -->
+        <section class="stats">
+
+            <article class="stat-card">
+                <h3>Entrenamientos</h3>
+                <p class="stat-number" id="stat-workouts">0</p>
+                <span>Esta semana</span>
+            </article>
+
+            <article class="stat-card">
+                <h3>Tiempo activo</h3>
+                <p class="stat-number" id="stat-time">0 min</p>
+                <span>Esta semana</span>
+            </article>
+
+            <article class="stat-card">
+                <h3>Rutinas creadas</h3>
+                <p class="stat-number" id="stat-routines">0</p>
+                <span>En total</span>
+            </article>
+
+        </section>
+
+
+        <!-- Próximo entrenamiento -->
+        <section class="dashboard-section">
+
+            <h2>Tu próximo entrenamiento</h2>
+
+            <div class="workout-card">
+                <div>
+                    <span>PLANIFICACIÓN</span>
+                    <h3>¡Es momento de entrenar!</h3>
+                    <p>Organiza tu próxima sesión y alcanza tus objetivos.</p>
+                </div>
+
+                <a href="#planificador" class="primary-button">
+                    Planificar entrenamiento
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Accesos rápidos -->
+        <section class="dashboard-section">
+
+            <h2>Accesos rápidos</h2>
+
+            <div class="quick-access">
+
+                <a href="#ejercicios" class="quick-card">
+                    <h3>Explorar ejercicios</h3>
+                    <p>Encuentra ejercicios para tu entrenamiento.</p>
+                </a>
+
+                <a href="#rutinas" class="quick-card">
+                    <h3>Crear rutina</h3>
+                    <p>Diseña una rutina de acuerdo con tus objetivos.</p>
+                </a>
+
+                <a href="#progreso" class="quick-card">
+                    <h3>Registrar progreso</h3>
+                    <p>Guarda tus resultados y observa tu evolución.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO DE EJERCICIOS -->
+        <section class="dashboard-section exercise-section" id="ejercicios">
+
+            <h2>Explora tus ejercicios</h2>
+
+            <p class="section-description">
+                Encuentra ejercicios y organiza tu entrenamiento
+                de acuerdo con tus objetivos.
+            </p>
+
+            <!-- Filtros -->
+            <div class="exercise-filters">
+
+                <select id="muscle-filter">
+                    <option value="all">Todos los grupos musculares</option>
+                    <option value="piernas">Piernas</option>
+                    <option value="pecho">Pecho</option>
+                    <option value="espalda">Espalda</option>
+                    <option value="brazos">Brazos</option>
+                    <option value="abdomen">Abdomen</option>
+                </select>
+
+                <select id="equipment-filter">
+                    <option value="all">Todo el equipamiento</option>
+                    <option value="none">Sin equipamiento</option>
+                    <option value="weights">Pesas</option>
+                    <option value="machine">Máquinas</option>
+                </select>
+
+            </div>
+
+            <!-- Lista de ejercicios -->
+            <div class="exercise-grid" id="exercise-list">
+
+                <article class="exercise-card"
+                    data-muscle="piernas"
+                    data-equipment="weights">
+
+                    <span class="exercise-tag">Piernas</span>
+                    <h3>Sentadilla con mancuernas</h3>
+                    <p>Trabaja principalmente cuádriceps y glúteos.</p>
+                    <span class="equipment-label">Equipamiento: Pesas</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+                <article class="exercise-card"
+                    data-muscle="pecho"
+                    data-equipment="none">
+
+                    <span class="exercise-tag">Pecho</span>
+                    <h3>Flexiones</h3>
+                    <p>Fortalece el pecho, los hombros y los tríceps.</p>
+                    <span class="equipment-label">Equipamiento: Ninguno</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+                <article class="exercise-card"
+                    data-muscle="espalda"
+                    data-equipment="machine">
+
+                    <span class="exercise-tag">Espalda</span>
+                    <h3>Jalón al pecho</h3>
+                    <p>Ejercicio enfocado en los músculos de la espalda.</p>
+                    <span class="equipment-label">Equipamiento: Máquina</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+                <article class="exercise-card"
+                    data-muscle="brazos"
+                    data-equipment="weights">
+
+                    <span class="exercise-tag">Brazos</span>
+                    <h3>Curl de bíceps</h3>
+                    <p>Trabaja los músculos flexores del brazo.</p>
+                    <span class="equipment-label">Equipamiento: Pesas</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+                <article class="exercise-card"
+                    data-muscle="abdomen"
+                    data-equipment="none">
+
+                    <span class="exercise-tag">Abdomen</span>
+                    <h3>Plancha abdominal</h3>
+                    <p>Ejercicio de estabilidad para el abdomen y el tronco.</p>
+                    <span class="equipment-label">Equipamiento: Ninguno</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+                <article class="exercise-card"
+                    data-muscle="piernas"
+                    data-equipment="machine">
+
+                    <span class="exercise-tag">Piernas</span>
+                    <h3>Extensión de piernas</h3>
+                    <p>Ejercicio enfocado en los cuádriceps.</p>
+                    <span class="equipment-label">Equipamiento: Máquina</span>
+<label class="exercise-selection">
+    <input type="checkbox" class="exercise-checkbox">
+    Agregar a mi rutina
+</label>
+                </article>
+
+            </div>
+
+            <p id="no-exercises" class="no-exercises" hidden>
+                No encontramos ejercicios con esos filtros.
+            </p>
+
+        </section>
+
+        <!-- SECCIÓN DE RUTINAS -->
+        <section class="dashboard-section" id="rutinas">
+
+            <h2>Mis rutinas</h2>
+
+            <p class="section-description">
+                Selecciona tus ejercicios favoritos y crea
+                entrenamientos personalizados.
+            </p>
+
+            <div class="routine-creator">
+
+                <label for="routine-name">
+                    Nombre de tu rutina
+                </label>
+
+                <input
+                    type="text"
+                    id="routine-name"
+                    placeholder="Ej. Día de piernas"
+                >
+
+                <p class="selection-description">
+                    Selecciona los ejercicios que deseas incluir
+                    desde el catálogo.
+                </p>
+
+                <button type="button" id="create-routine"
+                    class="primary-button">
+                    Crear rutina
+                </button>
+
+            </div>
+
+            <div class="saved-routines">
+                <h3>Rutinas guardadas</h3>
+
+                <div id="routine-list">
+                    <p class="empty-routines">
+                        Todavía no tienes rutinas guardadas.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+<!-- PLANIFICADOR SEMANAL -->
+<section class="dashboard-section" id="planificador">
+
+    <h2>Mi plan semanal</h2>
+
+    <p class="section-description">
+        Organiza tus entrenamientos y distribuye tus rutinas durante la semana.
+    </p>
+
+    <div class="planner-creator">
+
+        <div class="planner-field">
+            <label for="planner-day">Día de entrenamiento</label>
+
+            <select id="planner-day">
+                <option value="">Selecciona un día</option>
+                <option value="Lunes">Lunes</option>
+                <option value="Martes">Martes</option>
+                <option value="Miércoles">Miércoles</option>
+                <option value="Jueves">Jueves</option>
+                <option value="Viernes">Viernes</option>
+                <option value="Sábado">Sábado</option>
+                <option value="Domingo">Domingo</option>
+            </select>
+        </div>
+
+        <div class="planner-field">
+            <label for="planner-routine">Rutina</label>
+
+            <select id="planner-routine">
+                <option value="">Selecciona una rutina</option>
+            </select>
+        </div>
+
+        <button type="button" id="assign-routine" class="primary-button">
+            Agregar al plan
+        </button>
+
+    </div>
+
+    <div class="weekly-plan">
+
+        <h3>Mi calendario de entrenamiento</h3>
+
+        <div id="weekly-plan-list">
+            <p class="empty-routines">
+                Todavía no has organizado tus entrenamientos.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- HISTORIAL Y PROGRESO -->
+        <section class="dashboard-section" id="progreso">
+            <h2>Mi progreso</h2>
+            <p class="section-description">Consulta los entrenamientos que has completado.</p>
+            <div class="history-panel">
+                <h3>Historial de entrenamiento</h3>
+                <div id="history-list">
+                    <p class="empty-routines">Aún no has registrado entrenamientos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMPORIZADOR -->
+        <section class="dashboard-section" id="temporizador">
+            <h2>Temporizador</h2>
+            <p class="section-description">Administra el tiempo de tus sesiones o descansos.</p>
+            <div class="timer-panel">
+                <label for="timer-minutes">Duración en minutos</label>
+                <input type="number" id="timer-minutes" min="1" max="180" value="20">
+                <div id="timer-display" class="timer-display">20:00</div>
+                <div class="timer-controls">
+                    <button type="button" id="timer-start" class="primary-button">Iniciar</button>
+                    <button type="button" id="timer-pause" class="secondary-button">Pausar</button>
+                    <button type="button" id="timer-reset" class="secondary-button">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="proyecto.js"></script>
+
+</body>
+</html>
