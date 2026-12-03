@@ -1,803 +1,149 @@
-
-/* =================================
-   1. CONFIGURACIÓN GENERAL
-================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #F5F7FA;
-    color: #171A20;
-}
-
-
-/* =================================
-   2. BARRA LATERAL
-================================= */
-
-.sidebar {
-    width: 250px;
-    height: 100vh;
-    background-color: #171A20;
-    color: white;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    padding: 30px 20px;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 55px;
-}
-
-.logo span {
-    color: #4B83C5;
-    font-size: 30px;
-}
-
-.logo h2 {
-    font-size: 25px;
-    letter-spacing: 1px;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.sidebar nav a {
-    color: #C5CAD3;
-    text-decoration: none;
-    padding: 13px 15px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.sidebar nav a:hover,
-.sidebar nav a.active {
-    background-color: #4B83C5;
-    color: white;
-}
-
-.sidebar-footer {
-    margin-top: auto;
-    color: #9299A5;
-    font-size: 13px;
-}
-
-
-/* =================================
-   3. CONTENIDO PRINCIPAL
-================================= */
-
-.main-content {
-    margin-left: 250px;
-    padding: 45px;
-}
-
-.topbar {
-    margin-bottom: 35px;
-}
-
-.topbar div > p:first-child {
-    color: #4B83C5;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.topbar h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.topbar p {
-    color: #747D8C;
-    line-height: 1.5;
-}
-
-
-/* =================================
-   4. TARJETAS DE ESTADÍSTICAS
-================================= */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 40px;
-}
-
-.stat-card {
-    background-color: white;
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid #E7EBF0;
-}
-
-.stat-card h3 {
-    font-size: 14px;
-    color: #747D8C;
-    font-weight: normal;
-    margin-bottom: 18px;
-}
-
-.stat-number {
-    font-size: 32px;
-    font-weight: bold;
-    color: #4B83C5;
-    margin-bottom: 8px;
-}
-
-.stat-card span {
-    font-size: 12px;
-    color: #9299A5;
-}
-
-
-/* =================================
-   5. SECCIONES DEL INICIO
-================================= */
-
-.dashboard-section {
-    margin-bottom: 40px;
-}
-
-.dashboard-section h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-}
-
-.workout-card {
-    background-color: #DCE8F5;
-    border-radius: 14px;
-    padding: 30px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.workout-card span {
-    color: #4B83C5;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-}
-
-.workout-card h3 {
-    font-size: 21px;
-    margin: 12px 0;
-}
-
-.workout-card p {
-    color: #667386;
-    font-size: 14px;
-}
-
-
-/* =================================
-   6. BOTONES
-================================= */
-
-.primary-button {
-    background-color: #4B83C5;
-    color: white;
-    text-decoration: none;
-
-    padding: 13px 20px;
-    border-radius: 8px;
-
-    font-size: 13px;
-    font-weight: bold;
-    white-space: nowrap;
-
-    transition: 0.3s;
-}
-
-.primary-button:hover {
-    background-color: #356BAA;
-}
-
-
-/* =================================
-   7. ACCESOS RÁPIDOS
-================================= */
-
-.quick-access {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.quick-card {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 25px;
-
-    text-decoration: none;
-    color: #171A20;
-
-    transition: 0.3s;
-}
-
-.quick-card:hover {
-    border-color: #4B83C5;
-    transform: translateY(-4px);
-}
-
-.quick-card h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.quick-card p {
-    color: #747D8C;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-
-/* =================================
-   8. ADAPTACIÓN A PANTALLAS PEQUEÑAS
-================================= */
-
-@media (max-width: 1000px) {
-
-    .main-content {
-        padding: 30px;
-    }
-
-    .stats,
-    .quick-access {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .workout-card {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 650px) {
-
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
-
-    .logo {
-        margin-bottom: 20px;
-    }
-
-    .sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .sidebar-footer {
-        display: none;
-    }
-
-    .main-content {
-        margin-left: 0;
-        padding: 25px 18px;
-    }
-
-    .topbar h1 {
-        font-size: 24px;
-    }
-
-    .stats,
-    .quick-access {
-        grid-template-columns: 1fr;
-    }
-
-    .workout-card {
-        padding: 22px;
-    }
-
-    .primary-button {
-        white-space: normal;
-        text-align: center;
-    }
-}
-
-/* =================================
-   9. CATÁLOGO DE EJERCICIOS
-================================= */
-
-.section-description {
-    color: #747D8C;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.exercise-filters {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.exercise-filters select {
-    padding: 12px 15px;
-    border: 1px solid #E0E5EC;
-    border-radius: 8px;
-    background-color: white;
-    color: #171A20;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.exercise-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.exercise-card {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 22px;
-    transition: 0.3s;
-}
-
-.exercise-card:hover {
-    border-color: #4B83C5;
-    transform: translateY(-4px);
-}
-
-.exercise-tag {
-    display: inline-block;
-    background-color: #DCE8F5;
-    color: #356BAA;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.exercise-card h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.exercise-card p {
-    color: #747D8C;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.equipment-label {
-    color: #9299A5;
-    font-size: 12px;
-}
-
-.no-exercises {
-    color: #747D8C;
-    margin-top: 20px;
-}
-
-/* Adaptación del catálogo a celulares */
-
-@media (max-width: 1000px) {
-    .exercise-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    .exercise-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .exercise-filters {
-        flex-direction: column;
-    }
-}
-
-/* =================================
-   10. SELECCIÓN DE EJERCICIOS
-================================= */
-
-.exercise-selection {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-    color: #4B83C5;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.exercise-checkbox {
-    width: 16px;
-    height: 16px;
-    accent-color: #4B83C5;
-    cursor: pointer;
-}
-
-
-/* =================================
-   11. CREADOR DE RUTINAS
-================================= */
-
-.routine-creator {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 25px;
-    margin-bottom: 30px;
-}
-
-.routine-creator label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.routine-creator input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #E0E5EC;
-    border-radius: 8px;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.routine-creator input:focus {
-    outline: none;
-    border-color: #4B83C5;
-}
-
-.selection-description {
-    color: #747D8C;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-.saved-routines h3 {
-    font-size: 17px;
-    margin-bottom: 18px;
-}
-
-.empty-routines {
-    color: #9299A5;
-    font-size: 14px;
-}
-
-
-/* =================================
-   12. TARJETAS DE RUTINAS GUARDADAS
-================================= */
-
-.routine-card {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 15px;
-}
-
-.routine-card h4 {
-    color: #171A20;
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.routine-card p {
-    color: #4B83C5;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.routine-card ul {
-    padding-left: 20px;
-}
-
-.routine-card li {
-    color: #747D8C;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-/* =================================
-   13. BOTÓN ELIMINAR RUTINA
-================================= */
-
-.delete-routine {
-    margin-top: 15px;
-    padding: 9px 14px;
-
-    background-color: #F5F7FA;
-    color: #747D8C;
-
-    border: 1px solid #E0E5EC;
-    border-radius: 7px;
-
-    font-size: 12px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.delete-routine:hover {
-    background-color: #FCE8E8;
-    border-color: #E5B7B7;
-    color: #B54747;
-}
-
-
-/* ================================
-   PLANIFICADOR SEMANAL
-================================ */
-
-.planner-creator {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    align-items: end;
-    gap: 18px;
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 25px;
-    margin-bottom: 30px;
-}
-
-.planner-field {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.planner-field label {
-    font-size: 14px;
-    font-weight: bold;
-    color: #171A20;
-}
-
-.planner-field select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #E0E5EC;
-    border-radius: 8px;
-    background-color: white;
-    color: #747D8C;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.planner-field select:focus {
-    outline: none;
-    border-color: #4B83C5;
-}
-
-.weekly-plan {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 25px;
-}
-
-.weekly-plan h3 {
-    font-size: 17px;
-    margin-bottom: 20px;
-    color: #171A20;
-}
-
-/* Adaptación para pantallas pequeñas */
-
-@media (max-width: 650px) {
-
-    .planner-creator {
-        grid-template-columns: 1fr;
-    }
-
-    .planner-creator .primary-button {
-        width: 100%;
-    }
-
-}
-
-/* TARJETAS DEL PLAN SEMANAL */
-
-.plan-day-card {
-    background-color: #F8FAFD;
-    border: 1px solid #E7EBF0;
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 15px;
-}
-
-.plan-day-card h4 {
-    color: #356BAA;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.planned-workout {
-    background-color: white;
-    border: 1px solid #DCE8F5;
-    border-left: 4px solid #4B83C5;
-    border-radius: 7px;
-    padding: 12px;
-    margin-bottom: 8px;
-    color: #4B5563;
-    font-size: 13px;
-}
-
-.planned-workout:last-child {
-    margin-bottom: 0;
-}
-
-/* BOTÓN PARA ELIMINAR ENTRENAMIENTOS */
-
-.planned-workout {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
-.delete-workout {
-    padding: 7px 11px;
-    background-color: #F5F7FA;
-    color: #747D8C;
-    border: 1px solid #E0E5EC;
-    border-radius: 6px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.delete-workout:hover {
-    background-color: #FCE8E8;
-    border-color: #E5B7B7;
-    color: #B54747;
-}
-
-/* =============================================
-   14. HISTORIAL DE ENTRENAMIENTO
-============================================= */
-
-.history-panel,
-.timer-panel {
-    background-color: white;
-    border: 1px solid #E7EBF0;
-    border-radius: 14px;
-    padding: 25px;
-}
-
-.history-panel h3 {
-    font-size: 17px;
-    margin-bottom: 18px;
-}
-
-.history-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #E7EBF0;
-}
-
-.history-item:last-child {
-    border-bottom: 0;
-}
-
-.history-item strong {
-    color: #171A20;
-    font-size: 14px;
-}
-
-.history-item span {
-    color: #747D8C;
-    font-size: 12px;
-}
-
-/* =============================================
-   15. TEMPORIZADOR
-============================================= */
-
-.timer-panel {
-    max-width: 520px;
-    text-align: center;
-}
-
-.timer-panel label {
-    display: block;
-    margin-bottom: 9px;
-    color: #747D8C;
-    font-size: 13px;
-}
-
-.timer-panel input {
-    width: 100px;
-    padding: 9px;
-    border: 1px solid #E0E5EC;
-    border-radius: 8px;
-    text-align: center;
-    font-size: 15px;
-}
-
-.timer-display {
-    margin: 22px 0;
-    color: #356BAA;
-    font-size: clamp(48px, 8vw, 72px);
-    font-weight: bold;
-    letter-spacing: 3px;
-    font-variant-numeric: tabular-nums;
-}
-
-.timer-controls {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.timer-controls button,
-.planned-workout-actions button {
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-}
-
-.secondary-button {
-    padding: 13px 18px;
-    border: 1px solid #DCE8F5 !important;
-    border-radius: 8px;
-    background: #F5F7FA;
-    color: #356BAA;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.planned-workout-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.complete-workout {
-    padding: 7px 11px;
-    border-radius: 6px;
-    background: #DCE8F5;
-    color: #356BAA;
-    font-size: 11px;
-}
-
-@media (max-width: 650px) {
-    .history-item {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .planned-workout {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
+/* ===== 1. VARIABLES Y BASE ===== */
+:root{--ink:#071033;--navy:#0b1f5c;--blue:#1d4ed8;--electric:#2f6bff;--sky:#8bb8ff;--bg:#eef3ff;--card:#fff;--line:#d9e3fb;--muted:#5b6585;--ok:#12a36b;--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.5px}
+h2{font-size:1.2rem;margin-bottom:12px}h3{font-size:1.05rem}
+:focus-visible{outline:3px solid var(--electric);outline-offset:2px}
+.muted,.section-description{color:var(--muted)}
+.crumb{color:var(--electric);font-weight:700;font-size:.85rem}
+[hidden]{display:none!important}
+
+/* ===== 2. NAVEGACIÓN ===== */
+.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:linear-gradient(180deg,#071033,#0b1f5c);color:#fff;padding:28px 16px;display:flex;flex-direction:column;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:36px}
+.logo span{color:var(--electric);font-size:30px}.logo h2{margin:0;font-size:1.5rem}
+.sidebar nav{display:flex;flex-direction:column;gap:6px}
+.sidebar nav a{color:#c9d6ff;text-decoration:none;padding:12px 14px;border-radius:12px;transition:background .2s,transform .2s}
+.sidebar nav a:hover{background:rgba(255,255,255,.1);transform:translateX(3px)}
+.sidebar nav a.active{background:var(--electric);color:#fff;font-weight:600}
+.sidebar-footer{margin-top:auto;color:#8ea2e6;font-size:.85rem}
+.main-content{margin-left:240px;padding:40px;max-width:1100px}
+.view{animation:enter .35s ease}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{margin-bottom:24px}
+
+/* ===== 3. COMPONENTES ===== */
+.card,.stat-card,.routine-card,.exercise-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 6px 20px rgba(29,78,216,.07)}
+.card{margin-bottom:20px}
+.primary-button,.secondary-button{display:inline-block;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .2s}
+.primary-button{background:linear-gradient(135deg,var(--electric),var(--blue));color:#fff;box-shadow:0 6px 16px rgba(47,107,255,.35)}
+.secondary-button{background:#e4ecff;color:var(--navy)}
+.secondary-button.light{background:rgba(255,255,255,.18);color:#fff}
+.primary-button:hover,.secondary-button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.96)!important}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.done{background:var(--ok)!important;color:#fff!important}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+label{font-weight:600;font-size:.9rem;display:block;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.row label{margin:0}.center{justify-content:center}
+.check{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px}
+.bar{height:14px;background:#dfe8ff;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--electric));border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.empty-routines,.no-exercises{color:var(--muted);padding:16px;background:#f6f9ff;border:1px dashed var(--line);border-radius:12px}
+
+/* ===== 4. INICIO ===== */
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(135deg,#0b1f5c,#2f6bff);color:#fff;border-radius:24px;padding:28px 32px;margin-bottom:20px;overflow:hidden}
+.hero h2{font-size:1.6rem}.hero p{opacity:.9;margin-bottom:6px}
+.hero-mascot{width:150px;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat-number{font-size:2rem;font-weight:800;color:var(--electric)}
+.stat-card h3{font-size:.9rem;color:var(--muted);font-weight:500}.stat-card span{font-size:.8rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.75rem;color:var(--muted)}
+.chart b{display:block;width:100%;background:linear-gradient(var(--electric),var(--sky));border-radius:6px 6px 0 0;min-height:4px;transition:height .8s}
+.quick-access{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.quick-card{display:block;padding:16px;border-radius:14px;background:#f2f6ff;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.quick-card:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(47,107,255,.18)}.quick-card p{color:var(--muted);font-size:.9rem}
+
+/* ===== 5. CATÁLOGO Y RUTINAS ===== */
+.exercise-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.exercise-filters input{flex:1;min-width:180px}
+.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.exercise-card{display:flex;flex-direction:column;gap:8px;transition:transform .2s}.exercise-card:hover{transform:translateY(-3px)}
+.exercise-card p{color:var(--muted);font-size:.92rem;flex:1}
+.exercise-tag,.pill{align-self:flex-start;background:#e4ecff;color:var(--blue);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.pill.l-Media{background:#fff1d6;color:#8a5a00}.pill.l-Difícil{background:#ffe0e0;color:#a31d1d}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}.card-actions button{padding:8px 12px;font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer;transition:.15s}
+.chip[aria-pressed=true]{background:var(--electric);color:#fff;border-color:var(--electric)}
+.draft-item{display:grid;grid-template-columns:1fr repeat(3,70px) auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.draft-item label{margin:0;font-size:.75rem}.draft-item input{width:100%}
+.mini{border:0;background:#e4ecff;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit}
+.saved-routines{display:grid;gap:14px}.saved-routines h3{margin-bottom:0}
+#routine-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.routine-card ul{margin:8px 0 12px 18px;font-size:.9rem;color:var(--muted)}
+.delete-routine,.delete-workout{background:#ffe6e6;color:#a31d1d}
+dialog{border:0;border-radius:20px;padding:26px;max-width:480px;width:92%;margin:auto;box-shadow:0 20px 60px rgba(7,16,51,.4)}
+dialog::backdrop{background:rgba(7,16,51,.6)}dialog ol{margin:10px 0 10px 20px}
+
+/* ===== 6. SESIÓN ===== */
+.sess-now{font-size:1.6rem;margin:6px 0}
+.sess-list{list-style:none;margin:14px 0}.sess-list li{padding:6px 0;color:var(--muted)}
+.sess-list li.cur{color:var(--ink);font-weight:700}.sess-list li.ok{color:var(--ok)}.sess-list li.ok::before{content:"✓ "}
+.rest-box{background:#e4ecff;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700}
+
+/* ===== 7. PLANIFICADOR, HISTORIAL, LOGROS ===== */
+.planner-creator{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.planner-field{min-width:200px}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.plan-day-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:90px}
+.plan-day-card.today{border:2px solid var(--electric)}.plan-day-card h4{color:var(--blue);margin-bottom:6px}
+.planned-workout{background:#f2f6ff;border-radius:10px;padding:8px;margin-top:6px;font-size:.9rem}.planned-workout.is-done{background:#e0f7ee}
+.planned-workout-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.planned-workout-actions button{border:0;border-radius:8px;padding:5px 8px;font-size:.8rem;cursor:pointer;background:#dbe6ff}
+.history-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.history-item span{color:var(--muted);font-size:.88rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{padding:14px;border-radius:14px;background:#f2f6ff;text-align:center;font-size:.85rem;opacity:.5;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;background:linear-gradient(135deg,#e4ecff,#cfe0ff);animation:pop .5s}.badge b{display:block;font-size:1.7rem}
+
+/* ===== 8. TEMPORIZADOR ===== */
+.timer-panel{text-align:center;max-width:420px}
+.ring-wrap{position:relative;width:220px;margin:0 auto}.ring{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring-bg{stroke:#dfe8ff}
+.ring-fg{stroke:var(--electric);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear}
+.timer-display{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.timer-display.flash{animation:flash .6s 4;color:var(--ok)}
+.timer-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.timer-panel input{width:80px}
+
+/* ===== 9. MASCOTA ===== */
+.pet-panel{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.pet-art{background:linear-gradient(160deg,#dbe7ff,#fff);border-radius:20px;padding:10px}
+.pet-msg{font-size:1.15rem;font-weight:600;background:#f2f6ff;padding:12px 16px;border-radius:14px;margin:8px 0}
+.mascot-svg{width:100%;height:auto;animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot-svg.celebrate{animation:jump .7s 3}
+.mascot-svg *{stroke:#0b1f5c;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.mascot-svg .fill{fill:#2f6bff}.mascot-svg .skin{fill:#fff}.mascot-svg .dark{fill:#071033}
+@keyframes bob{50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes jump{40%{transform:translateY(-18px) scale(1.05)}}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+@keyframes flash{50%{opacity:.3}}
+
+/* ===== 10. AVISOS ===== */
+#toasts{position:fixed;right:16px;top:16px;display:grid;gap:8px;z-index:50}
+.toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(7,16,51,.35);animation:enter .3s;max-width:320px}
+.toast.err{background:#a31d1d}
+
+/* ===== 11. RESPONSIVE Y MOVIMIENTO REDUCIDO ===== */
+@media(max-width:860px){
+  .sidebar{inset:auto 0 0 0;width:100%;height:auto;flex-direction:row;padding:6px;border-radius:16px 16px 0 0}
+  .logo,.sidebar-footer{display:none}
+  .sidebar nav{flex-direction:row;overflow-x:auto;width:100%;gap:4px}
+  .sidebar nav a{white-space:nowrap;padding:12px;min-height:44px}
+  .main-content{margin:0;padding:20px 14px 90px}
+  .hero{flex-direction:column;text-align:center}.hero-mascot{width:110px}
+  .two-col,.pet-panel{grid-template-columns:1fr}
+  .draft-item{grid-template-columns:1fr 1fr 1fr}.draft-item>:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== 12. AJUSTES FINALES ===== */
+.pill.custom{background:#d6f0ff;color:#05536e}
+.danger{background:#ffe6e6;color:#a31d1d}
+.form-error{color:#a31d1d;font-weight:600;min-height:1.4em;margin-top:8px}
+dialog input,dialog select,dialog textarea{width:100%}
+.exercise-grid>*,#routine-list>*,.stats>*,.week-grid>*,.quick-access>*{min-width:0}
+h2,h3,h4,.exercise-card p,.routine-card li,.history-item,.planned-workout,.chip,.sess-now{overflow-wrap:anywhere}
+.card-actions{align-items:center}
+@media(max-width:860px){.sidebar{padding-bottom:max(6px,env(safe-area-inset-bottom))}.planner-field{min-width:0;flex:1 1 100%}.planner-creator .primary-button{width:100%}.timer-controls .primary-button,.timer-controls .secondary-button{flex:1}}
